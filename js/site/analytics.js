@@ -85,7 +85,7 @@ export function initAnalytics() {
     }
 
     // Track project link clicks
-    if (link.closest('#projects, #fun')) {
+    if (link.closest('#fun')) {
       gtag('event', 'project_click', {
         'event_category': 'projects',
         'event_label': href
