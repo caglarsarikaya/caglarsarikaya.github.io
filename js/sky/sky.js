@@ -8,7 +8,7 @@
 //   with lightning, in the sky and, faintly, on the glass beside the text      → weather.js, conditions.js, glass.js
 // - The work: every project and video preview in view gets a halo of that light, like stage lighting on a product
 //                                                                              → layout.js, shader.js
-// - Visitor: the cursor is a light that parts the clouds, scrolling tilts the view to the horizon
+// - Visitor: scrolling tilts the view to the horizon
 //                                                                              → visitor.js
 // - The chip in the intro names the sky ("Istanbul · 17:20 · golden hour · clear") and plays a day or a year
 //                                                                              → chip.js, year.js
@@ -22,7 +22,7 @@ import { overrides } from './conditions.js';
 import { resize, program } from './shader.js';
 import { resizeGlass } from './glass.js';
 import { measureColumn, measureScroll, refreshSpots, onLayoutChange } from './layout.js';
-import { onScroll, onPointerMove, onPointerLeave } from './visitor.js';
+import { onScroll } from './visitor.js';
 import { chip, setPlaying } from './chip.js';
 import { startTour } from './year.js';
 import { start, pause, invalidate, refreshChip, isRunning } from './loop.js';
@@ -45,8 +45,6 @@ document.querySelectorAll('[data-feed]').forEach(feed => feedWatch.observe(feed,
 
 addEventListener('resize', () => { resize(); resizeGlass(); measureColumn(); measureScroll(); invalidate(); });
 addEventListener('scroll', () => { onScroll(); invalidate(); }, { passive: true });
-addEventListener('pointermove', onPointerMove, { passive: true });
-document.addEventListener('mouseleave', onPointerLeave);
 
 // Play a day or a year; a second click restarts it, and either can take over from the other
 chip?.addEventListener('click', e => {
