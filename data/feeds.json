@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T15:07:51.190Z",
+  "updated": "2026-12-06T15:08:19.641Z",
   "medium": {
     "latest": [
       {
@@ -92,13 +92,21 @@
         "title": "How to Use Cursor AI Effectively for Coding Projects #cursor #aicoding #coding",
         "url": "https://www.youtube.com/watch?v=mcCIym5CuFQ",
         "thumbnail": "https://i.ytimg.com/vi/mcCIym5CuFQ/mqdefault.jpg",
-        "views": 246,
+        "views": 247,
         "date": "2025-04-16"
       }
     ]
   },
   "github": {
     "latest": [
+      {
+        "name": "traffic-simulator",
+        "url": "https://github.com/caglarsarikaya/traffic-simulator",
+        "description": "",
+        "language": "JavaScript",
+        "stars": 0,
+        "pushed": "2026-12-05T18:39:38Z"
+      },
       {
         "name": "FallFight",
         "url": "https://github.com/caglarsarikaya/FallFight",
@@ -130,14 +138,6 @@
         "language": "Python",
         "stars": 0,
         "pushed": "2026-03-29T12:51:17Z"
-      },
-      {
-        "name": "url-tester",
-        "url": "https://github.com/caglarsarikaya/url-tester",
-        "description": "This app helps you test your application's URLs. You can provide either a list of predefined URLs or a sitemap. The app will then send requests to each URL and generate a report highlighting which ones do not return a 200 OK status.",
-        "language": "Python",
-        "stars": 0,
-        "pushed": "2026-03-14T03:49:04Z"
       }
     ],
     "popular": [
@@ -174,12 +174,12 @@
         "pushed": "2021-11-30T21:21:06Z"
       },
       {
-        "name": "FallFight",
-        "url": "https://github.com/caglarsarikaya/FallFight",
-        "description": "this will be multiplayer floor braking game, I hope I will code this by ai agents",
+        "name": "traffic-simulator",
+        "url": "https://github.com/caglarsarikaya/traffic-simulator",
+        "description": "",
         "language": "JavaScript",
         "stars": 0,
-        "pushed": "2026-11-13T09:11:27Z"
+        "pushed": "2026-12-05T18:39:38Z"
       }
     ]
   }
