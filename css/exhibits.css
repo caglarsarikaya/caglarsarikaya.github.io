@@ -125,38 +125,11 @@
   white-space: nowrap;
 }
 
-/* Featured project: preview beside the text */
-.exhibit-wide {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 2rem;
-  align-items: center;
-}
-
-.exhibit-wide .exhibit-body {
-  padding-top: 0;
-}
-
-.exhibit-wide h3 {
-  font-size: 1.6rem;
-  margin-bottom: 0.5rem;
-}
-
-.exhibit-wide p {
-  font-size: 1rem;
-  margin-bottom: 1rem;
-}
-
 /* ---------- Responsive ---------- */
 @media (max-width: 859px) {
   .exhibit-grid,
   .exhibit-grid:has(> :nth-child(3)) {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .exhibit-wide {
-    grid-template-columns: 1fr;
-    gap: 1rem;
   }
 }
 
@@ -164,9 +137,5 @@
   .exhibit-grid,
   .exhibit-grid:has(> :nth-child(3)) {
     grid-template-columns: 1fr;
-  }
-
-  .exhibit-wide h3 {
-    font-size: 1.35rem;
   }
 }
