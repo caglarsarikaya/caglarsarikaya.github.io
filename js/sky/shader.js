@@ -9,13 +9,12 @@ precision highp float;
 precision mediump float;
 #endif
 uniform vec2 uRes;
-uniform float uTime, uFlow, uScroll, uDark, uReveal, uNight, uCloud, uRain, uPresence, uEnergy;
+uniform float uTime, uFlow, uScroll, uDark, uReveal, uNight, uCloud, uRain;
 uniform float uSnow, uHail, uFog, uStorm;
 uniform vec2 uFlash;    // lightning: strength, strike x in uv
 uniform vec3 uZenith, uHorizon, uBodyCol, uGlow;
 uniform vec3 uBody;     // screen x, screen y, strength
 uniform vec2 uWind;     // drift direction
-uniform vec2 uPointer;
 uniform vec2 uColumn;   // content column, x0..x1 in uv
 uniform vec4 uSpots[6]; // preview rects in uv (x0, y0, x1, y1)
 uniform float uSpotA[6];
@@ -42,7 +41,6 @@ void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
   float asp = uRes.x / uRes.y;
   vec2 p = vec2(uv.x * asp, uv.y);
-  vec2 ptr = vec2(uPointer.x * asp, uPointer.y);
   vec2 body = vec2(uBody.x * asp, uBody.y);
 
   // Sky: scrolling down tilts the view toward the horizon
@@ -62,18 +60,12 @@ void main() {
     col = lit(col, vec3(1.), star * starA * .85 * g);
   }
 
-  // The visitor pushes the air around
-  vec2 d = p - ptr;
-  float pd = length(d);
-  vec2 push = d / (pd + 1e-4) * exp(-pd * pd * 16.) * .25 * uPresence;
-
   // Clouds: cover from the real cloud cover, drift from the real wind
-  vec2 q = p * 1.35 + push - uWind * uFlow * .02;
+  vec2 q = p * 1.35 - uWind * uFlow * .02;
   float w = fbm(q + vec2(uFlow * .011, -uFlow * .008));
   float f = fbm(q + w * 1.7 + vec2(0., uFlow * .015));
   float cover = .3 + .62 * uCloud;
   float c = smoothstep(1. - cover, 1. - cover + .42, f);
-  c *= 1. - .8 * exp(-pd * pd * 20.) * uPresence; // clouds part around the visitor
   float nearBody = exp(-length(p - body) * 1.5) * uBody.z;
   vec3 cloud = uDark > .5
     ? mix(col * 1.35 + vec3(.012, .016, .03), uGlow * .5, .12 + .4 * nearBody)
@@ -142,9 +134,6 @@ void main() {
     col = lit(col, mix(uGlow, uHorizon, .3), exp(-sd * 9.) * .4 * above * uSpotA[i]);
   }
 
-  // The visitor's light
-  col = lit(col, uGlow, exp(-pd * pd * 28.) * .14 * uPresence * (1. + uEnergy));
-
   // Keep text readable: compress highlights inside the content column on dark; margins and the top band keep their glow
   if (uDark > .5) {
     float outside = max(uColumn.x - uv.x, uv.x - uColumn.y); // < 0 inside the column
@@ -187,8 +176,8 @@ if (gl) {
     const a = gl.getAttribLocation(program, 'a');
     gl.enableVertexAttribArray(a);
     gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    for (const name of ['uRes', 'uTime', 'uFlow', 'uScroll', 'uDark', 'uReveal', 'uNight', 'uCloud', 'uRain', 'uPresence',
-      'uEnergy', 'uSnow', 'uHail', 'uFog', 'uStorm', 'uFlash', 'uColumn', 'uZenith', 'uHorizon', 'uBodyCol', 'uGlow', 'uBody', 'uWind', 'uPointer', 'uSpots', 'uSpotA', 'uSpotN']) {
+    for (const name of ['uRes', 'uTime', 'uFlow', 'uScroll', 'uDark', 'uReveal', 'uNight', 'uCloud', 'uRain',
+      'uSnow', 'uHail', 'uFog', 'uStorm', 'uFlash', 'uColumn', 'uZenith', 'uHorizon', 'uBodyCol', 'uGlow', 'uBody', 'uWind', 'uSpots', 'uSpotA', 'uSpotN']) {
       U[name] = gl.getUniformLocation(program, name);
     }
     document.body.prepend(canvas);
