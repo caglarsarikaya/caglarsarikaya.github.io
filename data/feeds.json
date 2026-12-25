@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T13:09:44.661Z",
+  "updated": "2026-12-25T12:58:53.610Z",
   "medium": {
     "latest": [
       {
@@ -100,6 +100,14 @@
   "github": {
     "latest": [
       {
+        "name": "vlog-roughcut",
+        "url": "https://github.com/caglarsarikaya/vlog-roughcut",
+        "description": "",
+        "language": "",
+        "stars": 0,
+        "pushed": "2026-12-24T20:21:51Z"
+      },
+      {
         "name": "traffic-simulator",
         "url": "https://github.com/caglarsarikaya/traffic-simulator",
         "description": "",
@@ -130,14 +138,6 @@
         "language": "Python",
         "stars": 0,
         "pushed": "2026-07-29T06:22:02Z"
-      },
-      {
-        "name": "HumanTrustRatio",
-        "url": "https://github.com/caglarsarikaya/HumanTrustRatio",
-        "description": "",
-        "language": "Python",
-        "stars": 0,
-        "pushed": "2026-03-29T12:51:17Z"
       }
     ],
     "popular": [
@@ -174,12 +174,12 @@
         "pushed": "2021-11-30T21:21:06Z"
       },
       {
-        "name": "traffic-simulator",
-        "url": "https://github.com/caglarsarikaya/traffic-simulator",
+        "name": "vlog-roughcut",
+        "url": "https://github.com/caglarsarikaya/vlog-roughcut",
         "description": "",
-        "language": "JavaScript",
+        "language": "",
         "stars": 0,
-        "pushed": "2026-12-07T18:00:40Z"
+        "pushed": "2026-12-24T20:21:51Z"
       }
     ]
   }
